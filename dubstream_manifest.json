@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-23T16:13:29.978846+00:00",
+  "updated_at": "2026-12-23T16:13:53.376491+00:00",
   "server_base_url": "https://tv.me2me.qzz.io",
   "total_server_channels": 11334,
   "channels": [
@@ -16832,7 +16832,18 @@
       "email": "morteza20825@gmail.com",
       "display_name": "morteza",
       "tier": "vip",
-      "allowed_channel_ids": [],
+      "allowed_channel_ids": [
+        "ch_1cbafb2a3a8b",
+        "ch_26f3d84d98a1",
+        "ch_a7aba50d2268",
+        "ch_c71e8b57dfd7",
+        "ch_c725d07d3fcf",
+        "ch_cc19276e627a",
+        "ch_d2eba5344828",
+        "ch_d70f006f1008",
+        "ch_e5f2b719c086",
+        "ch_fd0d2ecdf2fc"
+      ],
       "hidden_channel_ids": []
     }
   ]
