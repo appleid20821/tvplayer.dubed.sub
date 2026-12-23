@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DubStream — سایت کامل IPTV پراکسی با دوبله زنده هوش مصنوعی</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css?v=6" />
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.18/dist/hls.min.js" defer></script>
+  <script src="/app.js?v=6" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">▶</div>
+      <div>
+        <h1>DubStream</h1>
+        <p class="brand-sub">پراکسی زنده IPTV و دوبله هوشمند (بدون GPU)</p>
+      </div>
+    </div>
+
+    <nav class="top-nav" aria-label="بخش‌های اصلی">
+      <button class="nav-btn active" data-view="watch">تماشای زنده</button>
+      <button class="nav-btn" data-view="download">دانلود اپ اندروید</button>
+      <button class="nav-btn" data-view="admin">پنل مدیریت</button>
+    </nav>
+
+    <div class="server-pill" id="serverHealthPill">در حال بررسی سرور…</div>
+  </header>
+
+  <main class="container">
+    <!-- WATCH VIEW -->
+    <section id="view-watch" class="view active">
+      <div class="watch-layout">
+        <div class="player-column">
+          <div class="player-shell">
+            <video id="videoPlayer" controls playsinline></video>
+            <audio id="dubAudioPlayer" preload="auto"></audio>
+            <div id="playerOverlay" class="player-overlay">
+              <div class="overlay-badge">پراکسی IPTV آماده پخش</div>
+              <p>یک کانال از لیست انتخاب کنید تا تصویر از طریق سرور شما (با صدای اصلی یا دوبله زنده) پخش شود.</p>
+            </div>
+            <div id="liveSubtitleBox" class="subtitle-box hidden"></div>
+          </div>
+
+          <div class="dub-deck">
+            <div class="deck-header">
+              <div>
+                <h2 id="activeChannelTitle">کانالی انتخاب نشده</h2>
+                <p id="activeChannelMeta" class="muted">تمام استریم‌ها با -c:v copy بدون فشار روی سرور پراکسی می‌شوند</p>
+              </div>
+              <span id="streamModeBadge" class="badge badge-cyan">PROXY READY</span>
+            </div>
+
+            <div class="mode-switch">
+              <button id="btnModeOriginal" class="mode-btn active" type="button">صدای اصلی (پراکسی)</button>
+              <button id="btnModeDub" class="mode-btn dub" type="button">دوبله زنده هوش مصنوعی</button>
+            </div>
+
+            <div class="dub-options">
+              <label class="field-inline">
+                <span>زبان دوبله</span>
+                <select id="dubLanguageSelect">
+                  <option value="fa">فارسی (FA)</option>
+                  <option value="en">انگلیسی (EN)</option>
+                  <option value="ar">عربی (AR)</option>
+                  <option value="tr">ترکی (TR)</option>
+                  <option value="de">آلمانی (DE)</option>
+                  <option value="fr">فرانسوی (FR)</option>
+                </select>
+              </label>
+
+              <label class="field-inline">
+                <span>صدای لوکال سرور (Piper)</span>
+                <select id="dubVoiceSelect">
+                  <option value="fa_amir">امیر (فارسی آفلاین)</option>
+                  <option value="fa_ganji">گنجی ادبی (فارسی آفلاین)</option>
+                  <option value="fa_gyro">جیرو (فارسی آفلاین)</option>
+                  <option value="en_lessac">Lessac (انگلیسی آفلاین)</option>
+                  <option value="ar_kareem">کریم (عربی آفلاین)</option>
+                  <option value="tr_dfki">DFKI (ترکی آفلاین)</option>
+                  <option value="de_thorsten">Thorsten (آلمانی آفلاین)</option>
+                  <option value="fr_siwis">Siwis (فرانسوی آفلاین)</option>
+                </select>
+              </label>
+
+              <label class="field-inline">
+                <span>صدای پس‌زمینه: <strong id="duckingValue">15%</strong></span>
+                <input id="duckingSlider" type="range" min="0" max="45" value="15" />
+              </label>
+
+              <label class="checkbox-inline">
+                <input id="subtitleToggle" type="checkbox" checked />
+                <span>نمایش زیرنویس زنده</span>
+              </label>
+
+              <button id="btnTestDubVoice" class="btn-secondary" type="button">تست صدا و موتور دوبله</button>
+            </div>
+
+            <p id="dubStatusText" class="status-line muted"></p>
+          </div>
+        </div>
+
+        <aside class="channels-column">
+          <div class="search-box">
+            <input id="channelSearch" type="search" placeholder="جستجوی کانال یا دسته‌بندی…" />
+          </div>
+          <div id="categoryChips" class="chips-row"></div>
+          <div id="channelsList" class="channels-list"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- DOWNLOAD ANDROID APP VIEW -->
+    <section id="view-download" class="view">
+      <div class="download-hero">
+        <div class="download-copy">
+          <span class="badge badge-amber">اپلیکیشن اختصاصی اندروید</span>
+          <h2>اپلیکیشن اندروید DubStream را مستقیم از سرور خودتان دانلود کنید</h2>
+          <p class="muted">
+            پلیر مدرن Jetpack Compose و Media3 ExoPlayer، کاملاً متصل به همین سرور پراکسی.
+            تنها کافی است فایل APK را نصب کنید و آدرس همین سایت را داخل بخش «سرور» اپلیکیشن وارد نمایید.
+          </p>
+
+          <div class="server-url-box">
+            <span>آدرس سرور برای وارد کردن در اپلیکیشن:</span>
+            <div class="copy-row">
+              <code id="currentOriginCode"></code>
+              <button id="copyOriginBtn" class="btn-secondary" type="button">کپی آدرس</button>
+            </div>
+          </div>
+
+          <div class="download-actions">
+            <a id="apkDownloadBtn" class="btn-primary disabled" href="/api/app/download">
+              دانلود فایل DubStream-Android.apk
+            </a>
+            <span id="apkMetaInfo" class="muted">در حال بررسی نسخه APK روی سرور…</span>
+          </div>
+        </div>
+
+        <div class="download-steps">
+          <h3>راهنمای سریع نصب روی گوشی اندروید</h3>
+          <ol>
+            <li>فایل <strong>DubStream-Android.apk</strong> را از دکمه مقابل دانلود کنید.</li>
+            <li>در تنظیمات اندروید اجازه <em>نصب از منابع ناشناس</em> را برای مرورگر فعال کنید و اپلیکیشن را نصب نمایید.</li>
+            <li>اپلیکیشن را باز کرده، وارد تب <strong>سرور</strong> شوید و آدرس کپی‌شده همین سایت را ذخیره کنید.</li>
+            <li>تمام کانال‌های ثبت‌شده روی سرور با قابلیت سوییچ لحظه‌ای بین صدای اصلی و دوبله زنده آماده پخش هستند.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ADMIN VIEW -->
+    <section id="view-admin" class="view">
+      <div id="adminAuthCard" class="card admin-auth-card">
+        <h2 id="adminAuthTitle">ورود به پنل مدیریت سایت</h2>
+        <p id="adminAuthHint" class="muted">برای افزودن لیست‌های M3U، مدیریت کانال‌ها و آپلود فایل APK اندروید وارد شوید.</p>
+        <form id="adminAuthForm" class="stack-form">
+          <input id="adminPasswordInput" type="password" minlength="8" required placeholder="رمز عبور مدیریت (حداقل ۸ کاراکتر)" />
+          <button id="adminAuthSubmit" class="btn-primary" type="submit">ورود مدیریت</button>
+        </form>
+        <p id="adminAuthMessage" class="status-line"></p>
+      </div>
+
+      <div id="adminDashboard" class="admin-grid hidden">
+        <div class="card">
+          <h3>۱. وارد کردن لیست پخش M3U</h3>
+          <p class="muted">لینک M3U را وارد کنید یا محتوای فایل را مستقیماً اینجا قرار دهید. تمام کانال‌ها به صورت امن روی سرور پراکسی ذخیره می‌شوند.</p>
+          <form id="importM3uForm" class="stack-form">
+            <input id="m3uNameInput" type="text" placeholder="نام لیست (مثلاً شبکه‌های خبری و ورزشی)" required />
+            <input id="m3uUrlInput" type="url" placeholder="https://example.com/playlist.m3u" />
+            <textarea id="m3uContentInput" rows="4" placeholder="یا محتوای #EXTM3U را اینجا پیست کنید (اختیاری)"></textarea>
+            <button class="btn-primary" type="submit">ثبت و پردازش لیست M3U</button>
+          </form>
+          <p id="importM3uStatus" class="status-line"></p>
+        </div>
+
+        <div class="card">
+          <h3>۲. افزودن تکی کانال IPTV</h3>
+          <form id="addChannelForm" class="stack-form">
+            <input id="chNameInput" type="text" placeholder="نام کانال" required />
+            <input id="chGroupInput" type="text" placeholder="دسته‌بندی (مثلاً ورزشی، سینما، اخبار)" value="عمومی" />
+            <input id="chUrlInput" type="url" placeholder="لینک استریم اصلی (HLS / MPEG-TS)" required />
+            <input id="chLogoInput" type="url" placeholder="لینک لوگوی کانال (اختیاری)" />
+            <label class="checkbox-inline">
+              <input id="chDubEnabledInput" type="checkbox" checked />
+              <span>فعال در بخش «دوبله همزمان» اپلیکیشن اندروید</span>
+            </label>
+            <select id="chVoiceSelect">
+              <option value="fa_amir">صدای لوکال پیش‌فرض: امیر (فارسی)</option>
+              <option value="fa_ganji">صدای لوکال: گنجی ادبی (فارسی)</option>
+              <option value="fa_gyro">صدای لوکال: جیرو (فارسی)</option>
+              <option value="en_lessac">صدای لوکال: Lessac (انگلیسی)</option>
+            </select>
+            <button class="btn-primary" type="submit">افزودن کانال</button>
+          </form>
+          <p id="addChannelStatus" class="status-line"></p>
+        </div>
+
+        <div class="card card-span-full">
+          <div class="deck-header">
+            <div>
+              <h3>۵. مدیریت دستی کانال‌های دارای دوبله همزمان (اپلیکیشن اندروید)</h3>
+              <p class="muted">در اینجا می‌توانید دستی مشخص کنید کدام کانال‌ها در بخش «دوبله همزمان» برنامه اندرویدی نمایش داده شوند و صدای لوکال هر کانال را تعیین یا کم و زیاد کنید.</p>
+            </div>
+            <span id="dubManagerCounter" class="badge badge-amber">۰ کانال دوبله</span>
+          </div>
+          <div class="manager-toolbar">
+            <input id="adminChannelSearch" type="search" placeholder="جستجو در کانال‌ها برای افزودن یا حذف از دوبله همزمان…" />
+            <label class="checkbox-inline">
+              <input id="adminOnlyDubToggle" type="checkbox" />
+              <span>فقط کانال‌های فعال دوبله</span>
+            </label>
+          </div>
+          <div id="adminChannelsManagerList" class="manager-list"></div>
+          <p id="adminChannelsManagerStatus" class="status-line"></p>
+        </div>
+
+        <div class="card">
+          <h3>۳. آپلود و انتشار اپلیکیشن اندروید (APK)</h3>
+          <p class="muted">فایل APK ساخته‌شده از پروژه اندروید را اینجا آپلود کنید تا کاربران مستقیماً از همین سایت دانلود کنند.</p>
+          <form id="uploadApkForm" class="stack-form">
+            <input id="apkVersionInput" type="text" value="1.0.0" placeholder="شماره نسخه (مثلاً 1.0.0)" required />
+            <input id="apkFileInput" type="file" accept=".apk" required />
+            <button class="btn-amber" type="submit">آپلود و انتشار APK روی سایت</button>
+          </form>
+          <p id="uploadApkStatus" class="status-line"></p>
+        </div>
+
+        <div class="card">
+          <h3>۴. کنترل استریم‌های فعال و پهنای باند</h3>
+          <div id="adminStatsBox" class="stats-grid"></div>
+          <div class="admin-actions">
+            <button id="stopAllStreamsBtn" class="btn-danger" type="button">توقف تمام استریم‌های فعال</button>
+            <button id="adminLogoutBtn" class="btn-secondary" type="button">خروج از مدیریت</button>
+          </div>
+          <p id="adminControlStatus" class="status-line"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "name": "DubStream",
+  "description": "IPTV live proxy player with real-time AI dubbing and subtitles, paired with a self-hosted Linux proxy server and web portal.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

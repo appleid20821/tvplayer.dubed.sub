@@ -1,0 +1,35 @@
+<resources>
+    <string name="app_name">DubStream</string>
+    <string name="nav_channels">کانال‌ها</string>
+    <string name="nav_favorites">علاقه‌مندی‌ها</string>
+    <string name="nav_playlists">لیست‌ها</string>
+    <string name="nav_server">سرور</string>
+    <string name="status_connected">متصل به سرور پراکسی</string>
+    <string name="status_disconnected">سرور تنظیم نشده</string>
+    <string name="status_checking">در حال بررسی اتصال…</string>
+    <string name="action_connect_server">اتصال به سرور لینوکس</string>
+    <string name="action_save_and_test">ذخیره و تست اتصال</string>
+    <string name="action_refresh">به‌روزرسانی</string>
+    <string name="action_retry">تلاش مجدد</string>
+    <string name="action_watch_now">پخش زنده</string>
+    <string name="mode_original">صدای اصلی (پراکسی)</string>
+    <string name="mode_dubbed">دوبله زنده AI</string>
+    <string name="subtitle_live">زیرنویس زنده</string>
+    <string name="search_channels_hint">جستجوی کانال یا دسته‌بندی…</string>
+    <string name="category_all">همه</string>
+    <string name="empty_channels_title">هنوز کانالی بارگذاری نشده</string>
+    <string name="empty_channels_desc">آدرس سرور لینوکسی خود را در بخش «سرور» وارد کنید یا یک لینک M3U مستقیم برای پخش اضافه نمایید.</string>
+    <string name="empty_favorites_title">لیست علاقه‌مندی‌ها خالی است</string>
+    <string name="empty_favorites_desc">با لمس ستاره کنار هر کانال، آن را برای دسترسی سریع ذخیره کنید.</string>
+    <string name="server_url_label">آدرس سرور پراکسی لینوکس</string>
+    <string name="server_url_placeholder">https://tv.yourdomain.com</string>
+    <string name="admin_token_label">توکن مدیریت (اختیاری برای افزودن M3U)</string>
+    <string name="direct_m3u_label">لینک M3U مستقیم (بدون نیاز به سرور)</string>
+    <string name="download_app_section">نسخه اپلیکیشن روی سرور</string>
+    <string name="back_content_desc">بازگشت</string>
+    <string name="favorite_content_desc">افزودن به علاقه‌مندی‌ها</string>
+    <string name="fullscreen_content_desc">تمام‌صفحه</string>
+    <string name="mute_content_desc">قطع یا وصل صدا</string>
+    <string name="play_pause_content_desc">پخش یا توقف</string>
+    <string name="live_edge_content_desc">بازگشت به پخش زنده</string>
+</resources>

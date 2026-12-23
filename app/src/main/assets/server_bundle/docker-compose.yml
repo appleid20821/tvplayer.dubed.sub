@@ -1,0 +1,11 @@
+services:
+  dubstream:
+    build: .
+    container_name: dubstream-proxy
+    restart: unless-stopped
+    ports:
+      - "${PORT:-8080}:8080"
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data
