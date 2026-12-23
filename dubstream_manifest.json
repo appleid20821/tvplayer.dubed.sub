@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-23T16:12:08.351873+00:00",
+  "updated_at": "2026-12-23T16:12:33.076546+00:00",
   "server_base_url": "https://tv.me2me.qzz.io",
   "total_server_channels": 11334,
   "channels": [
@@ -16810,6 +16810,13 @@
       "email": "appleid20821@gmail.com",
       "display_name": "مدیر سیستم",
       "tier": "admin",
+      "allowed_channel_ids": [],
+      "hidden_channel_ids": []
+    },
+    {
+      "email": "narjes20821@gmail.com",
+      "display_name": "narjes",
+      "tier": "vip",
       "allowed_channel_ids": [],
       "hidden_channel_ids": []
     },
