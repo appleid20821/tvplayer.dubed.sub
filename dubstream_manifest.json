@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-23T16:24:33.415528+00:00",
+  "updated_at": "2026-12-23T21:51:17.071589+00:00",
   "server_base_url": "https://tv.me2me.qzz.io",
   "total_server_channels": 11334,
   "channels": [
@@ -42,6 +42,20 @@
       "source_url": "https://r.eu.cdn-redge.media/livehls/oeu/mt/live/bbc_one/live.livx/playlist.m3u8",
       "proxy_original_url": "/api/stream/ch_d70f006f1008/original/index.m3u8",
       "proxy_dub_url_template": "/api/stream/ch_d70f006f1008/dub/{lang}/index.m3u8",
+      "dubbing_enabled": true,
+      "preferred_voice": "fa_amir",
+      "access_tier": "free"
+    },
+    {
+      "id": "ch_b344195b555a",
+      "name": "4 Fun TV (288p) [Not 24/7]",
+      "group": "Music",
+      "logo_url": "https://i.imgur.com/rI1wo2l.png",
+      "country": null,
+      "language": null,
+      "source_url": "https://stream.4fun.tv:8888/hls/4f.m3u8",
+      "proxy_original_url": "/api/stream/ch_b344195b555a/original/index.m3u8",
+      "proxy_dub_url_template": "/api/stream/ch_b344195b555a/dub/{lang}/index.m3u8",
       "dubbing_enabled": true,
       "preferred_voice": "fa_amir",
       "access_tier": "free"
@@ -16786,20 +16800,6 @@
       "source_url": "https://streamcdnr6-dddfac816632463dac50b21109dc1bb3.msvdn.net/live/S58803518/OOZape6Nxp4H/playlist.m3u8",
       "proxy_original_url": "/api/stream/ch_18f23d00f1ab/original/index.m3u8",
       "proxy_dub_url_template": "/api/stream/ch_18f23d00f1ab/dub/{lang}/index.m3u8",
-      "dubbing_enabled": false,
-      "preferred_voice": "fa_amir",
-      "access_tier": "free"
-    },
-    {
-      "id": "ch_5e04de2b393f",
-      "name": "7/8 TV",
-      "group": "Entertainment",
-      "logo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/Seven-Eight-TV.png/960px-Seven-Eight-TV.png",
-      "country": null,
-      "language": null,
-      "source_url": "http://213.91.179.28:8000/play/a0cn",
-      "proxy_original_url": "/api/stream/ch_5e04de2b393f/original/index.m3u8",
-      "proxy_dub_url_template": "/api/stream/ch_5e04de2b393f/dub/{lang}/index.m3u8",
       "dubbing_enabled": false,
       "preferred_voice": "fa_amir",
       "access_tier": "free"
